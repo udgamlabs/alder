@@ -1,0 +1,44 @@
+{
+  "_doc": "lc1 (27 Nov 2026): Alder 1.59B staged 8K -> 32K -> 64K long-context mid-training on 8x H100/H200 from finished base step 12,100. Preflight proves 8K (panel gate), 32K, and 64K memory/tok-per-s + 64K eval smoke + dual-save; full LC_STAGES step counts sized directly from preflight measured tok/s.",
+  "project": "reasoning-core",
+  "run": "lc1",
+  "envpack": "posttrain-v2",
+  "cmd": "python -u run_lc.py",
+  "shadeform_os": "ubuntu24.04_cuda13.0_shade_os",
+  "gpus": [
+    {
+      "provider": "shadeform",
+      "clouds": ["excesssupply"],
+      "types": ["H100_X8_2", "H200x8", "H200_x8"]
+    }
+  ],
+  "gpu_count": 8,
+  "price_max": 34.9,
+  "max_min": 124,
+  "health_min": 10,
+  "disk_gb": 300,
+  "disk_need_gb": 90,
+  "target_mem_gb": 80,
+  "stall_min": 25,
+  "stop_after_min": 5,
+  "log_upload_every_s": 60,
+  "max_tries": 2,
+  "max_failed_start_usd": 1.0,
+  "env": {
+    "PYTORCH_ALLOC_CONF": "expandable_segments:True",
+    "NCCL_DEBUG": "WARN",
+    "LC_DATA_PREFIX": "launchkit/runs/lcdata1/save/a2/out",
+    "LC_PICKUP_STREAMS": "16",
+    "LC_STAGES": "[{\"stage_name\":\"lc1_8k\",\"seq\":8192,\"rope_base\":500000.0,\"device_batch\":4,\"batch_tokens\":1048576,\"steps\":200,\"warmup_steps\":20,\"warmdown_frac\":0.25,\"final_lr_frac\":0.15,\"peak\":0.18,\"long_share\":0.60,\"preferred_buckets\":[\"8k\",\"32k\"],\"eval_lengths\":[4096,8192,16384],\"eval_bpb_lengths\":[8192],\"eval_trials_per_depth\":2,\"eval_multi_trials\":8,\"eval_max_docs\":12,\"save_final\":true,\"upload_ckpt\":false},{\"stage_name\":\"lc2_32k\",\"seq\":32768,\"rope_base\":2000000.0,\"device_batch\":1,\"batch_tokens\":1048576,\"steps\":340,\"warmup_steps\":25,\"warmdown_frac\":0.25,\"final_lr_frac\":0.15,\"peak\":0.14,\"long_share\":0.60,\"preferred_buckets\":[\"32k\",\"64k\"],\"eval_lengths\":[4096,8192,16384,24576,32768,49152,65536],\"eval_bpb_lengths\":[32768,65536],\"eval_trials_per_depth\":3,\"eval_multi_trials\":12,\"eval_max_docs\":16,\"save_final\":true,\"upload_ckpt\":true},{\"stage_name\":\"lc3_64k\",\"seq\":65536,\"rope_base\":2000000.0,\"device_batch\":1,\"batch_tokens\":1048576,\"steps\":160,\"warmup_steps\":15,\"warmdown_frac\":0.50,\"final_lr_frac\":0.0,\"peak\":0.10,\"long_share\":0.65,\"preferred_buckets\":[\"64k\",\"32k\"],\"eval_lengths\":[4096,8192,16384,24576,32768,49152,65536],\"eval_bpb_lengths\":[32768,65536],\"eval_trials_per_depth\":4,\"eval_multi_trials\":16,\"eval_max_docs\":24,\"save_final\":true,\"upload_ckpt\":true}]"
+  },
+  "save": {
+    "expected_gb": 14
+  },
+  "spend_md": "reasoning-core/SPEND.md",
+  "preflight": {
+    "steps": 6,
+    "max_min": 45,
+    "required": false,
+    "_why_not_required": "lc1-pf a2 already passed on 8x H100 ($7.69, 264K/151K/103K tok/s, 30.8 GB VRAM, 64K eval + dual-save verified); only job.json step counts/deadline, 2-line upload_ckpt/deadline guard in run_lc.py, and inputs.json (lcdata1/a2) changed afterward."
+  }
+}

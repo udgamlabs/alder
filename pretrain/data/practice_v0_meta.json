@@ -1,0 +1,100 @@
+{
+ "seed": 20261114,
+ "rows": 500000,
+ "text_bytes": 629706888,
+ "families": {
+  "calc_code": {
+   "rows": 80000,
+   "bytes": 56836527
+  },
+  "read_quote": {
+   "rows": 70000,
+   "bytes": 63514023
+  },
+  "not_in_passage": {
+   "rows": 50000,
+   "bytes": 48505198
+  },
+  "tool_choice": {
+   "rows": 70000,
+   "bytes": 175953771
+  },
+  "state_turns": {
+   "rows": 60000,
+   "bytes": 101377717
+  },
+  "pushback": {
+   "rows": 40000,
+   "bytes": 12176050
+  },
+  "planted": {
+   "rows": 40000,
+   "bytes": 43149968
+  },
+  "ask_clarify": {
+   "rows": 40000,
+   "bytes": 11874736
+  },
+  "notes": {
+   "rows": 50000,
+   "bytes": 116318898
+  }
+ },
+ "files": [
+  {
+   "file": "practice_v0_00000.parquet",
+   "rows": 100000,
+   "size": 29868977,
+   "sha256": "2119187b1efbfeed0cee48cbc37ea34b88b0308c1b6b75df10ca2f57ac523989"
+  },
+  {
+   "file": "practice_v0_00001.parquet",
+   "rows": 100000,
+   "size": 29768383,
+   "sha256": "64abaed7f2871015d744af2fd602155cd166ed387b60e8f80544d7a765c1fd02"
+  },
+  {
+   "file": "practice_v0_00002.parquet",
+   "rows": 100000,
+   "size": 29802656,
+   "sha256": "24d981c76a7c0449f6f57da42d1c5d5e900e65db7963b05a00680d9b8f2b4359"
+  },
+  {
+   "file": "practice_v0_00003.parquet",
+   "rows": 100000,
+   "size": 29845473,
+   "sha256": "934de6c9fb59196784b5885f984dee43f4bdcc54a41e09ca5a960b4625647bf9"
+  },
+  {
+   "file": "practice_v0_00004.parquet",
+   "rows": 100000,
+   "size": 29843430,
+   "sha256": "d8228c2432eeb3aa2bea5ac4f99869aa6ff1a9901b447dc123569170b61ea745"
+  }
+ ],
+ "pools": {
+  "ask_clarify.json": "5ce8d20d3f28ebcb",
+  "calc_code.json": "16a52f4f2b630346",
+  "common.json": "172f3e969acfb9e5",
+  "facts.json": "3214a390c8f46e95",
+  "lexicon.json": "edc9709aa9f6c02c",
+  "not_in_passage.json": "6f0bdabb91303a95",
+  "notes.json": "3021006168bcc118",
+  "planted.json": "52b837bf4612d361",
+  "pushback.json": "84e64bd2938cab82",
+  "read_quote.json": "baea516723a9189f",
+  "state_turns.json": "d0a9cd5d98758c02",
+  "tool_choice.json": "2f0956abd5f5df31"
+ },
+ "shares_by_bytes": {
+  "calc_code": 0.0903,
+  "read_quote": 0.1009,
+  "not_in_passage": 0.077,
+  "tool_choice": 0.2794,
+  "state_turns": 0.161,
+  "pushback": 0.0193,
+  "planted": 0.0685,
+  "ask_clarify": 0.0189,
+  "notes": 0.1847
+ }
+}

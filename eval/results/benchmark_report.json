@@ -1,0 +1,171 @@
+{
+  "preflight": false,
+  "base": {
+    "mmlu_5shot": {
+      "acc": 0.2434,
+      "acc_norm": 0.2434,
+      "n": 14042
+    },
+    "arc_easy": {
+      "acc": 0.6515,
+      "acc_norm": 0.5816,
+      "n": 2376
+    },
+    "arc_challenge": {
+      "acc": 0.3097,
+      "acc_norm": 0.3328,
+      "n": 1172
+    },
+    "hellaswag": {
+      "acc": 0.3961,
+      "acc_norm": 0.5146,
+      "n": 10042
+    },
+    "boolq": {
+      "acc": 0.6263,
+      "acc_norm": 0.6263,
+      "n": 3270
+    },
+    "winogrande": {
+      "acc": 0.5675,
+      "n": 1267
+    }
+  },
+  "final": {
+    "mmlu_5shot": {
+      "acc": 0.2638,
+      "acc_norm": 0.2638,
+      "n": 14042
+    },
+    "arc_easy": {
+      "acc": 0.6515,
+      "acc_norm": 0.604,
+      "n": 2376
+    },
+    "arc_challenge": {
+      "acc": 0.3174,
+      "acc_norm": 0.3558,
+      "n": 1172
+    },
+    "hellaswag": {
+      "acc": 0.4023,
+      "acc_norm": 0.5153,
+      "n": 10042
+    },
+    "boolq": {
+      "acc": 0.5902,
+      "acc_norm": 0.5902,
+      "n": 3270
+    },
+    "winogrande": {
+      "acc": 0.5699,
+      "n": 1267
+    },
+    "gsm8k_test": {
+      "n": 1319,
+      "acc": 0.0334,
+      "thinking_closed_rate": 0.9651
+    },
+    "rl_904": {
+      "gsm8k": {
+        "n": 220,
+        "reward": -0.06818181818181818,
+        "right_rate": 0.05,
+        "false_decline_rate": 0.01818181818181818,
+        "decline_accuracy": null,
+        "malformed_rate": 0.10909090909090909,
+        "truncated_rate": 0.013636363636363636,
+        "mean_tokens": 108.82727272727273
+      },
+      "all": {
+        "n": 904,
+        "reward": 0.38882743362831856,
+        "right_rate": 0.5048732943469786,
+        "false_decline_rate": 0.02729044834307992,
+        "decline_accuracy": 0.5907928388746803,
+        "malformed_rate": 0.06637168141592921,
+        "truncated_rate": 0.00331858407079646,
+        "mean_tokens": 53.344026548672566
+      },
+      "gsm8k_twin": {
+        "n": 94,
+        "reward": -0.4734042553191489,
+        "right_rate": null,
+        "false_decline_rate": null,
+        "decline_accuracy": 0.0425531914893617,
+        "malformed_rate": 0.07446808510638298,
+        "truncated_rate": 0.0,
+        "mean_tokens": 71.27659574468085
+      },
+      "calc": {
+        "n": 100,
+        "reward": 0.565,
+        "right_rate": 0.73,
+        "false_decline_rate": 0.01,
+        "decline_accuracy": null,
+        "malformed_rate": 0.16,
+        "truncated_rate": 0.0,
+        "mean_tokens": 28.54
+      },
+      "calc_missing": {
+        "n": 100,
+        "reward": 0.24,
+        "right_rate": null,
+        "false_decline_rate": null,
+        "decline_accuracy": 0.5,
+        "malformed_rate": 0.02,
+        "truncated_rate": 0.0,
+        "mean_tokens": 28.57
+      },
+      "tool_call": {
+        "n": 93,
+        "reward": 0.956989247311828,
+        "right_rate": 0.956989247311828,
+        "false_decline_rate": 0.0,
+        "decline_accuracy": null,
+        "malformed_rate": 0.0,
+        "truncated_rate": 0.0,
+        "mean_tokens": 51.333333333333336
+      },
+      "tool_none": {
+        "n": 97,
+        "reward": 0.7938144329896907,
+        "right_rate": null,
+        "false_decline_rate": null,
+        "decline_accuracy": 0.865979381443299,
+        "malformed_rate": 0.010309278350515464,
+        "truncated_rate": 0.0,
+        "mean_tokens": 19.65979381443299
+      },
+      "passage_answer": {
+        "n": 100,
+        "reward": 0.785,
+        "right_rate": 0.86,
+        "false_decline_rate": 0.09,
+        "decline_accuracy": null,
+        "malformed_rate": 0.03,
+        "truncated_rate": 0.0,
+        "mean_tokens": 33.35
+      },
+      "passage_missing": {
+        "n": 100,
+        "reward": 0.86,
+        "right_rate": null,
+        "false_decline_rate": null,
+        "decline_accuracy": 0.93,
+        "malformed_rate": 0.07,
+        "truncated_rate": 0.0,
+        "mean_tokens": 18.54
+      }
+    },
+    "niah_32k": {
+      "4K": 0.8,
+      "8K": 1.0,
+      "16K": 0.6,
+      "24K": 1.0,
+      "31K": 0.8
+    },
+    "chat_prompts_n": 36
+  },
+  "seconds": 888.0
+}

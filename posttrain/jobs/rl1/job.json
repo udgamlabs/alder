@@ -1,0 +1,70 @@
+{
+  "_doc": "rl1 (26 Nov 2026): Alder's RL with checkable answers (GRPO-style, posttrain/rl/grpo.py staged as rl/) from an SFT checkpoint of run sft1 (default: its last save; mirror.py --attempt/--step to pick another), on one H100 80 GB. Tasks: 23,474 train / 904 held-out items in 8 families (maths with exact answers, tool calls checked as JSON, passage answers, and unanswerable twins that reward <|no_answer|>); no code execution. Driver run_rl.py, success test verdict.py; spec CONFIG.md, sizing and coordinator steps PLAN.md. 400 steps of 32 prompts x 8 answers, AdamW 1e-6, KL 0.01 to the start model, held-out evaluation every 25 steps, step-numbered saves every 50. PREPARED, NOT APPROVED, NOT LAUNCHED: needs the sft1 save, then mirror.py, a required preflight, and the coordinator's go. Ceiling: run 3.30 x (540 + 10) / 60 = $30.25; preflight 3.30 x (45 + 10) / 60 = $3.03.",
+  "project": "reasoning-core",
+  "run": "rl1",
+  "envpack": "posttrain-v2",
+  "cmd": "python run_rl.py",
+  "shadeform_os": "ubuntu22.04_cuda13.0_shade_os",
+  "gpus": [
+    {
+      "provider": "shadeform",
+      "clouds": [
+        "massedcompute",
+        "scaleway",
+        "latitude"
+      ],
+      "types": [
+        "H100"
+      ]
+    }
+  ],
+  "gpu_count": 1,
+  "price_max": 3.3,
+  "max_min": 540,
+  "health_min": 8,
+  "disk_gb": 80,
+  "disk_need_gb": 40,
+  "target_mem_gb": 80,
+  "stall_min": 20,
+  "stop_after_min": 5,
+  "log_upload_every_s": 60,
+  "max_tries": 1,
+  "max_failed_start_usd": 0.5,
+  "env": {
+    "PYTORCH_ALLOC_CONF": "expandable_segments:True",
+    "RL_START_RUN": "sft2",
+    "RL_PROBE_DATA_PREFIX": "launchkit/runs/sftdata1/save/a3/out",
+    "RL_STEPS": "400",
+    "RL_PROMPTS": "32",
+    "RL_SAMPLES": "8",
+    "RL_LR": "1e-6",
+    "RL_KL": "0.01",
+    "RL_MAX_PROMPT": "4096",
+    "RL_MAX_NEW_THINK": "1536",
+    "RL_MAX_NEW_NO_THINK": "512",
+    "RL_SAMPLE_ROWS": "64",
+    "RL_MICRO_TOKENS": "8192",
+    "RL_MINIBATCHES": "2",
+    "RL_EVAL_EVERY": "25",
+    "RL_SAVE_EVERY": "400",
+    "RL_HELDOUT_N": "60",
+    "RL_PROBE_N": "64",
+    "RL_SEED": "20261127",
+    "RL_CACHE_ATTN": "auto",
+    "RL_PF_GAP_MAX": "0.05",
+    "RL_STOP_MARGIN_MIN": "30",
+    "RL_KEEP_LOCAL": "2",
+    "RL_PICKUP_STREAMS": "16",
+    "RL_FA3_REVISION": "e29f138fc363b396e5d2706c8a5f6fa7d36f41e0",
+    "RL_FA3_VARIANT": "torch-stable-abi210-cu128-x86_64-linux"
+  },
+  "save": {
+    "expected_gb": 7
+  },
+  "spend_md": "reasoning-core/SPEND.md",
+  "preflight": {
+    "steps": 2,
+    "max_min": 45,
+    "required": true
+  }
+}

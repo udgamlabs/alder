@@ -1,0 +1,32 @@
+{
+  "_doc": "lcdata1 (27 Nov 2026): Alder 32K/64K long-context mid-training corpus (3.6B long + synthetic retrieval tokens + held-out >=66K val_long.parquet; paired at train time with 2.4B fresh unseen Alder S3 replay shards already in R2 -> 6.0B total). CPU work only on a cheap 12-vCPU VM. Output: launchkit/runs/lcdata1/save/a<N>/out/.",
+  "project": "reasoning-core",
+  "run": "lcdata1",
+  "allowed_modes": ["preflight", "run"],
+  "envpack": "posttrain-v1",
+  "cmd": "python -u run.py",
+  "gpus": [
+    {"provider": "shadeform", "clouds": ["massedcompute"], "types": ["A6000_plus", "L40S"]},
+    {"provider": "shadeform", "types": ["A6000_plus", "L40S", "RTX6000Ada"]}
+  ],
+  "gpu_count": 1,
+  "price_max": 0.9,
+  "max_min": 180,
+  "disk_gb": 120,
+  "disk_need_gb": 50,
+  "target_mem_gb": 24,
+  "stall_min": 45,
+  "stop_after_min": 10,
+  "max_tries": 2,
+  "max_failed_start_usd": 0.5,
+  "env": {
+    "LC_TARGET_TOKENS": "1800000000",
+    "LC_PREFLIGHT_TOKENS": "36000000",
+    "LC_VAL_DOCS": "64",
+    "LC_PREFLIGHT_VAL_DOCS": "6",
+    "TOKENIZERS_PARALLELISM": "false"
+  },
+  "save": {"expected_gb": 3.5},
+  "spend_md": "reasoning-core/SPEND.md",
+  "preflight": {"steps": 1, "required": true, "max_min": 45}
+}

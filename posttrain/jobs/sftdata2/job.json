@@ -1,0 +1,30 @@
+{
+  "_doc": "sftdata2 (27 Nov 2026): Alder 32K long-context SFT extension pack (~130M new tokens of uncut 2K-28K DeepSeek-R1/Qwen3 reasoning traces + 4K-31K long-doc retrieval/var-track/<|no_answer|> decline twins; paired with sftdata1/a3 143.78M -> ~275M total tokens up to 32K). CPU work on cheap 12-vCPU VM.",
+  "project": "reasoning-core",
+  "run": "sftdata2",
+  "allowed_modes": ["preflight", "run"],
+  "envpack": "posttrain-v1",
+  "cmd": "python -u run.py",
+  "gpus": [
+    {"provider": "shadeform", "clouds": ["massedcompute"], "types": ["A6000_plus", "L40S"]},
+    {"provider": "shadeform", "types": ["A6000_plus", "L40S", "RTX6000Ada"]}
+  ],
+  "gpu_count": 1,
+  "price_max": 0.9,
+  "max_min": 90,
+  "disk_gb": 100,
+  "disk_need_gb": 40,
+  "target_mem_gb": 24,
+  "stall_min": 25,
+  "stop_after_min": 10,
+  "max_tries": 2,
+  "max_failed_start_usd": 0.5,
+  "env": {
+    "SFT2_TARGET_TOKENS": "130000000",
+    "SFT2_PREFLIGHT_TOKENS": "4000000",
+    "TOKENIZERS_PARALLELISM": "false"
+  },
+  "save": {"expected_gb": 0.3},
+  "spend_md": "reasoning-core/SPEND.md",
+  "preflight": {"steps": 1, "required": true, "max_min": 35}
+}

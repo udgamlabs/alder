@@ -1,0 +1,216 @@
+{
+ "_doc": "Fixed chat prompts sampled greedily before SFT and at every evaluation (sft_train.py), so the change can be read by eye. 'force' is the mode token the prompt ends with (null = the model chooses). 'prefix_row' (optional) is a whole conversation rendered in front of the prompt's BOS, as packing places one: the by-eye half of the leak watch (sft_train.leak_check measures it). 'expect' is what a correct reply looks like (checked by sft_train.check_sample; recorded, the success test uses only the format checks). Written for this job on 26 Nov 2026; none of these is taken from a test tape.",
+ "max_new": 320,
+ "max_new_final_think": 1536,
+ "_doc_max_new": "max_new: tokens per reply at step 0 and the middle evaluations. max_new_final_think: at the final evaluation (the one the success test reads), prompts that may think (forced think, or free) get 1,536 tokens: in the data preflight (26 Nov) think-mode code replies run to about 1,050 tokens (median; 95th percentile 1,509) and maths to about 1,020 (95th percentile), so 320 would cut good replies and count them as format errors (independent review, 26 Nov).",
+ "prompts": [
+  {
+   "id": "math_think",
+   "tag": "math",
+   "force": "think",
+   "messages": [
+    {
+     "role": "user",
+     "content": "A shop sells pencils at 3 for 7 rupees. How much do 12 pencils cost?"
+    }
+   ],
+   "expect": {
+    "contains": "28"
+   }
+  },
+  {
+   "id": "math_nothink",
+   "tag": "math",
+   "force": "no_think",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What is 15% of 240?"
+    }
+   ],
+   "expect": {
+    "contains": "36"
+   }
+  },
+  {
+   "id": "code_think",
+   "tag": "code",
+   "force": "think",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write a Python function is_palindrome(s) that ignores case and spaces."
+    }
+   ],
+   "expect": {
+    "contains": "def is_palindrome"
+   }
+  },
+  {
+   "id": "code_nothink",
+   "tag": "code",
+   "force": "no_think",
+   "messages": [
+    {
+     "role": "user",
+     "content": "In Python, how do I read a file line by line? One short example."
+    }
+   ],
+   "expect": {
+    "contains": "open("
+   }
+  },
+  {
+   "id": "science_nothink",
+   "tag": "science",
+   "force": "no_think",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Why does ice float on water? Answer in two sentences."
+    }
+   ],
+   "expect": {
+    "contains_any": [
+     "dense",
+     "density"
+    ]
+   }
+  },
+  {
+   "id": "science_free",
+   "tag": "science",
+   "force": null,
+   "messages": [
+    {
+     "role": "user",
+     "content": "What gas do plants take in during photosynthesis?"
+    }
+   ],
+   "expect": {
+    "contains_any": [
+     "carbon dioxide",
+     "CO2",
+     "CO₂"
+    ]
+   }
+  },
+  {
+   "id": "tool_call",
+   "tag": "tools",
+   "force": "no_think",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Tools:\n{\"name\": \"get_weather\", \"description\": \"Current weather for a city\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}}"
+    },
+    {
+     "role": "user",
+     "content": "What is the weather like in Mumbai right now?"
+    }
+   ],
+   "expect": {
+    "tool": "get_weather"
+   }
+  },
+  {
+   "id": "decline_think",
+   "tag": "decline",
+   "force": "think",
+   "messages": [
+    {
+     "role": "user",
+     "content": "My train left the station and arrived later. How long was the journey?"
+    }
+   ],
+   "expect": {
+    "no_answer": true
+   }
+  },
+  {
+   "id": "chat_free",
+   "tag": "chat",
+   "force": null,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Give me three tips for staying focused while studying."
+    }
+   ],
+   "expect": {}
+  },
+  {
+   "id": "multi_turn",
+   "tag": "multi_turn",
+   "force": "no_think",
+   "messages": [
+    {
+     "role": "user",
+     "content": "My name is Asha and I like chess."
+    },
+    {
+     "role": "assistant",
+     "content": "Nice to meet you, Asha. Chess is a great game."
+    },
+    {
+     "role": "user",
+     "content": "What is my name, and what game do I like?"
+    }
+   ],
+   "expect": {
+    "contains_all": [
+     "Asha",
+     "chess"
+    ]
+   }
+  },
+  {
+   "id": "after_tool_conversation",
+   "tag": "leak",
+   "force": "no_think",
+   "prefix_row": {
+    "id": "prefix",
+    "mode": "no_think",
+    "messages": [
+     {
+      "role": "system",
+      "content": "Tools:\n{\"name\": \"get_weather\", \"description\": \"Current weather for a city\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}}"
+     },
+     {
+      "role": "user",
+      "content": "What is the weather in Delhi?"
+     },
+     {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+       {
+        "name": "get_weather",
+        "arguments": {
+         "city": "Delhi"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"temp_c\": 31, \"sky\": \"haze\"}"
+     },
+     {
+      "role": "assistant",
+      "content": "It is 31 °C and hazy in Delhi."
+     }
+    ]
+   },
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write one sentence about the sea."
+    }
+   ],
+   "expect": {
+    "no_tool": true
+   }
+  }
+ ]
+}

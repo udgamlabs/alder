@@ -1,0 +1,59 @@
+{
+  "_doc": "sft1 (26 Nov 2026): Alder's first instruction training (SFT) from the finished base (main-branch-a update 12,100), in the chat format of posttrain/CONTRACT.md, on one H100 80 GB. Trainer posttrain/sft/sft_train.py (staged into posttrain/ by stage.sh), driver run_sft.py, success test verdict.py; spec CONFIG.md, sizing and coordinator steps PLAN.md. Fresh optimizer, batch 524,288 tokens, peak 0.3 x the base rates, one epoch of the data set (the v1 recommendation: about 300 updates for the data helper's 150M-token target), capped at 382 updates (200M token positions). PREPARED, NOT APPROVED, NOT LAUNCHED. Set SFT_DATA_PREFIX to the data helper's finished attempt before mirror.py; change SFT_MAX_STEPS and max_min together (PLAN.md table).",
+  "project": "reasoning-core",
+  "run": "sft1",
+  "envpack": "posttrain-v2",
+  "cmd": "python run_sft.py",
+  "shadeform_os": "ubuntu24.04_cuda13.0_shade_os",
+  "gpus": [
+    {
+      "provider": "shadeform",
+      "clouds": [
+        "massedcompute",
+        "scaleway",
+        "latitude"
+      ],
+      "types": [
+        "H100"
+      ]
+    }
+  ],
+  "gpu_count": 1,
+  "price_max": 3.3,
+  "max_min": 195,
+  "health_min": 8,
+  "disk_gb": 80,
+  "disk_need_gb": 45,
+  "target_mem_gb": 80,
+  "stall_min": 20,
+  "stop_after_min": 5,
+  "log_upload_every_s": 60,
+  "max_tries": 1,
+  "max_failed_start_usd": 0.5,
+  "env": {
+    "PYTORCH_ALLOC_CONF": "expandable_segments:True",
+    "SFT_DATA_PREFIX": "launchkit/runs/sftdata1/save/a3/out",
+    "SFT_PEAK": "0.3",
+    "SFT_BATCH_TOKENS": "524288",
+    "SFT_DEVICE_BATCH": "8",
+    "SFT_MAX_STEPS": "382",
+    "SFT_EPOCHS": "1",
+    "SFT_EVALS": "5",
+    "SFT_VAL_ROWS": "256",
+    "SFT_MILESTONES": "[0.5]",
+    "SFT_SEED": "1",
+    "SFT_STOP_MARGIN_MIN": "20",
+    "SFT_PICKUP_STREAMS": "16",
+    "SFT_FA3_REVISION": "e29f138fc363b396e5d2706c8a5f6fa7d36f41e0",
+    "SFT_FA3_VARIANT": "torch-stable-abi210-cu128-x86_64-linux"
+  },
+  "save": {
+    "expected_gb": 13
+  },
+  "spend_md": "reasoning-core/SPEND.md",
+  "preflight": {
+    "steps": 2,
+    "max_min": 60,
+    "required": true
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "quota_violations": [],
+  "need": 44000000000,
+  "inputs_sha256": "7080e0395f4b3824265d70c61a24377d02f4c0bdc99672d2d3baa89ce5d4c7ef",
+  "duplicate_tokens_by_source": {},
+  "tokens_by_disposition": {
+    "train": 1914242312,
+    "val": 3629454
+  },
+  "rows": [
+    {
+      "source": "cosmopedia",
+      "stage": 1,
+      "target": 594000000.0,
+      "actual": 592752718,
+      "collected": 594000449,
+      "supply_cap": 1174377952,
+      "above_lower": 58152718.0,
+      "below_upper": 60663666.0
+    },
+    {
+      "source": "apps",
+      "stage": 2,
+      "target": 3294117.647058824,
+      "actual": 3288585,
+      "collected": 3294136,
+      "supply_cap": 11372830,
+      "above_lower": 323879.11764705833,
+      "below_upper": 351328.41176470695
+    },
+    {
+      "source": "code_contests",
+      "stage": 2,
+      "target": 18823529.411764707,
+      "actual": 18764423,
+      "collected": 18823639,
+      "supply_cap": 48188706,
+      "above_lower": 1823246.529411763,
+      "below_upper": 1957843.3529411815
+    },
+    {
+      "source": "cosmopedia",
+      "stage": 2,
+      "target": 456192000.0,
+      "actual": 455280242,
+      "collected": 456192721,
+      "supply_cap": 610077525,
+      "above_lower": 44707442.0,
+      "below_upper": 46547342.00000006
+    },
+    {
+      "source": "opencodereasoning",
+      "stage": 2,
+      "target": 129946352.94117647,
+      "actual": 129771950,
+      "collected": 129946765,
+      "supply_cap": 506248792,
+      "above_lower": 12820232.35294117,
+      "below_upper": 13185422.235294133
+    },
+    {
+      "source": "apps",
+      "stage": 3,
+      "target": 3705882.3529411764,
+      "actual": 3703863,
+      "collected": 3706990,
+      "supply_cap": 8243401,
+      "above_lower": 368568.8823529412,
+      "below_upper": 388991.58823529445
+    },
+    {
+      "source": "code_contests",
+      "stage": 3,
+      "target": 21176470.588235293,
+      "actual": 21151078,
+      "collected": 21176616,
+      "supply_cap": 30306249,
+      "above_lower": 2092254.470588237,
+      "below_upper": 2159423.647058822
+    },
+    {
+      "source": "opencodereasoning",
+      "stage": 3,
+      "target": 382799365,
+      "actual": 382228001,
+      "collected": 382799886,
+      "supply_cap": 382799365,
+      "above_lower": 37708572.5,
+      "below_upper": 38867684.50000006
+    },
+    {
+      "source": "cosmopedia",
+      "stage": 3,
+      "target": 171072000.0,
+      "actual": 170746014,
+      "collected": 171072334,
+      "supply_cap": 176694440,
+      "above_lower": 16781214.0,
+      "below_upper": 17449570.00000003
+    },
+    {
+      "source": "toucan_qwen3",
+      "stage": 3,
+      "target": 136857600.0,
+      "actual": 136555438,
+      "collected": 136858230,
+      "supply_cap": 180460549,
+      "above_lower": 13383598.0,
+      "below_upper": 14004306.0
+    }
+  ]
+}

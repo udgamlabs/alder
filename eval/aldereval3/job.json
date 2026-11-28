@@ -1,0 +1,48 @@
+{
+  "_doc": "aldereval3 (28 Nov 2026): Step 8 full standard benchmark suite + 904-item RL held-out + 32K NIAH + 36 founder chat prompts comparing Alder base (step 12,100) vs Alder final (dpo2 step 141) on 1x H100. Benchmarks: MMLU 5-shot, ARC-Easy, ARC-Challenge, HellaSwag, WinoGrande, BoolQ, GSM8K test, 904-item RL suite, 4K-32K NIAH, 36 chat prompts. Ceiling: preflight 28m ($2.09) + run 42m ($2.86) = $4.95 <= $5.00 cap (expected real spend ~$1.20-$1.80 total).",
+  "project": "reasoning-core",
+  "run": "aldereval3",
+  "envpack": "posttrain-v2",
+  "cmd": "python run_bench.py",
+  "shadeform_os": "ubuntu22.04_cuda13.0_shade_os",
+  "gpus": [
+    {
+      "provider": "shadeform",
+      "clouds": [
+        "massedcompute",
+        "scaleway",
+        "latitude"
+      ],
+      "types": [
+        "H100"
+      ]
+    }
+  ],
+  "gpu_count": 1,
+  "price_max": 3.3,
+  "max_min": 42,
+  "health_min": 8,
+  "disk_gb": 80,
+  "disk_need_gb": 40,
+  "target_mem_gb": 80,
+  "stall_min": 20,
+  "stop_after_min": 5,
+  "log_upload_every_s": 60,
+  "max_tries": 1,
+  "max_failed_start_usd": 0.5,
+  "env": {
+    "PYTORCH_ALLOC_CONF": "expandable_segments:True",
+    "EVAL_PICKUP_STREAMS": "16",
+    "EVAL_FA3_REVISION": "e29f138fc363b396e5d2706c8a5f6fa7d36f41e0",
+    "EVAL_FA3_VARIANT": "torch-stable-abi210-cu128-x86_64-linux"
+  },
+  "save": {
+    "expected_gb": 0.1
+  },
+  "spend_md": "reasoning-core/SPEND.md",
+  "preflight": {
+    "steps": 2,
+    "max_min": 28,
+    "required": true
+  }
+}

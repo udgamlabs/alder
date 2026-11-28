@@ -1,0 +1,26 @@
+{
+  "_doc": "sftdata1 (26 Nov 2026): Alder's SFT data v1 (posttrain/CONTRACT.md section 2), built in full from public sets downloaded anonymously plus our practice programs; CPU work only (the GPU is idle). Output: launchkit/runs/sftdata1/save/a<N>/out/ (zstd JSONL shards + manifest.json), private R2 and private HF. 26 Nov 19:06 IST (forensic audit fixes): attempt 1 was stopped early at $0.10 after the audit confirmed sequential truncation wiped 4 of 9 practice families to 0%; a2 preflight (launched by lingering Opus PID 89754) was stopped at $0.02. Now patched: interleaved per-family quota allocation, whole-pair twin grouping, prefix-stripped panel decontam + EXCLUDE_IDS.tsv, empty-think downgrade in practice, tools_public cleanups, per-family gates, and 12-vCPU pools (A6000_plus, L40S, RTX6000Ada). Stage first: sh stage.sh.",
+  "project": "reasoning-core",
+  "run": "sftdata1",
+  "allowed_modes": ["preflight", "run"],
+  "envpack": "posttrain-v1",
+  "cmd": "python -u run.py",
+  "gpus": [
+    {"provider": "shadeform", "clouds": ["massedcompute"], "types": ["A6000_plus", "L40S"]},
+    {"provider": "shadeform", "types": ["A6000_plus", "L40S", "RTX6000Ada"]}
+  ],
+  "gpu_count": 1,
+  "price_max": 1.2,
+  "max_min": 150,
+  "disk_gb": 100,
+  "disk_need_gb": 40,
+  "target_mem_gb": 24,
+  "stall_min": 20,
+  "stop_after_min": 10,
+  "max_tries": 2,
+  "max_failed_start_usd": 0.5,
+  "env": {"SFT_TARGET_TOKENS": "150000000", "SFT_PREFLIGHT_TOKENS": "3000000", "TOKENIZERS_PARALLELISM": "false"},
+  "save": {"expected_gb": 0.4},
+  "spend_md": "reasoning-core/SPEND.md",
+  "preflight": {"steps": 1, "required": true, "max_min": 45}
+}

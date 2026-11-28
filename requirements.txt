@@ -1,0 +1,20 @@
+# Core training, post-training, evaluation, and export dependencies for Alder-1.6B
+# Tested on Python 3.11 / 3.12 with PyTorch 2.7+ (CUDA 12.8 on NVIDIA H100 80 GB)
+torch>=2.6.0
+transformers>=4.51.0
+tokenizers>=0.21.0
+safetensors>=0.4.5
+datasets>=3.0.0
+huggingface-hub>=0.28.0
+tiktoken>=0.8.0
+pyarrow>=17.0.0
+numpy>=1.26.0
+scipy>=1.13.0
+tqdm>=4.66.0
+pyyaml>=6.0.1
+
+# Evaluation (Step 8)
+lm-eval>=0.4.7
+
+# Optional: Apple Silicon MLX quantisation (macOS M-series only)
+# mlx-lm>=0.24.0

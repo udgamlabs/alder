@@ -1,0 +1,63 @@
+{
+  "_doc": "dpo2 (28 Nov 2026): Alder Step 7 two-stage Preference Tuning & Udgam Labs Identity Alignment from rl1 final checkpoint (step_000400) on 1x H100 80 GB. Stage A: 2-epoch pure-NLL micro-SFT (lr=1.5e-5, ~75 steps over 561 identity + 130 calibration + 500 oasst2 replay chosen rows) injects Udgam Labs / Alder / Jitesh K Prasad cleanly. Stage B: 1-epoch light DPO + NLL anchor (lr=1e-6, beta=0.1, nll_coef=0.15, ~66 steps over all 2,101 Apache-2.0 pairs). Double FA3 gate: 30-prompt unseen Udgam Labs Identity Gate + 160-item stratified rl1 retention gate. R2 dual-copy for .pt weights (Copy #1 re-download verified, Copy #2 server-side copy) keeps HF untouched at 1,795.6/1,800 GB. Ceiling: preflight $2.20 (30m) + run $3.30 (50m) = $5.50 (expected real spend ~$1.40 total).",
+  "project": "reasoning-core",
+  "run": "dpo2",
+  "envpack": "posttrain-v2",
+  "cmd": "python run_dpo.py",
+  "shadeform_os": "ubuntu22.04_cuda13.0_shade_os",
+  "gpus": [
+    {
+      "provider": "shadeform",
+      "clouds": [
+        "massedcompute",
+        "scaleway",
+        "latitude"
+      ],
+      "types": [
+        "H100"
+      ]
+    }
+  ],
+  "gpu_count": 1,
+  "price_max": 3.3,
+  "max_min": 50,
+  "health_min": 8,
+  "disk_gb": 80,
+  "disk_need_gb": 40,
+  "target_mem_gb": 80,
+  "stall_min": 20,
+  "stop_after_min": 5,
+  "log_upload_every_s": 60,
+  "max_tries": 1,
+  "max_failed_start_usd": 0.5,
+  "env": {
+    "PYTORCH_ALLOC_CONF": "expandable_segments:True",
+    "DPO_START_RUN": "rl1",
+    "DPO_SFT_EPOCHS": "2",
+    "DPO_SFT_LR": "1.5e-5",
+    "DPO_SFT_REPLAY_OASST2": "500",
+    "DPO_EPOCHS": "1",
+    "DPO_BATCH_SIZE": "32",
+    "DPO_LR": "1e-6",
+    "DPO_BETA": "0.1",
+    "DPO_NLL_COEF": "0.15",
+    "DPO_MAX_TOKENS": "1536",
+    "DPO_EVAL_EVERY": "25",
+    "DPO_GUARD_KL": "0.35",
+    "DPO_RL_HELDOUT_PER_FAMILY": "20",
+    "DPO_SEED": "20261128",
+    "DPO_PT_STORAGE": "r2-dual-fast",
+    "DPO_PICKUP_STREAMS": "16",
+    "DPO_FA3_REVISION": "e29f138fc363b396e5d2706c8a5f6fa7d36f41e0",
+    "DPO_FA3_VARIANT": "torch-stable-abi210-cu128-x86_64-linux"
+  },
+  "save": {
+    "expected_gb": 0.1
+  },
+  "spend_md": "reasoning-core/SPEND.md",
+  "preflight": {
+    "steps": 2,
+    "max_min": 30,
+    "required": true
+  }
+}

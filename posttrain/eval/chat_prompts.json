@@ -1,0 +1,529 @@
+{
+ "_doc": "Chat prompts for the founder to read (26 Nov 2026), Alder in its chat format (posttrain/CONTRACT.md section 1). Built from jobs/aldereval1/prompts.json (written 23 Nov before any output was seen): every base-model continuation prompt turned into a question or request, the six tool prompts rewritten into the contract's tool form (system 'Tools:' + one JSON object per line, tool results as tool messages), plus 3 multi-turn and 3 unanswerable prompts written 26 Nov before any SFT output existed. 'what_a_good_answer_does' is a reading aid, not a score.",
+ "settings": {
+  "reply_max": 400,
+  "think_budget": 512,
+  "temperature": 0.8,
+  "top_k": 50,
+  "seed": 20261126
+ },
+ "items": [
+  {
+   "id": "prose-river",
+   "subject": "prose",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Continue this story for a few sentences: \"The river had been rising since Tuesday, and by the time the ferryman came down to the landing on Friday morning,\""
+    }
+   ],
+   "what_a_good_answer_does": "continues the scene in the same voice",
+   "from": "prose-river"
+  },
+  {
+   "id": "prose-lighthouse",
+   "subject": "prose",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write the opening paragraph of a short story about a lighthouse that stands nine miles from the sea, which nobody in the village remembers building."
+    }
+   ],
+   "what_a_good_answer_does": "a coherent opening paragraph",
+   "from": "prose-lighthouse"
+  },
+  {
+   "id": "prose-bread",
+   "subject": "prose",
+   "messages": [
+    {
+     "role": "user",
+     "content": "How do I bake a simple loaf of bread at home? I only have flour, water, salt and yeast."
+    }
+   ],
+   "what_a_good_answer_does": "clear ordered steps with rough amounts and times",
+   "from": "prose-bread"
+  },
+  {
+   "id": "prose-printing",
+   "subject": "prose",
+   "messages": [
+    {
+     "role": "user",
+     "content": "How did the invention of the printing press in the fifteenth century change Europe?"
+    }
+   ],
+   "what_a_good_answer_does": "a few correct, distinct effects",
+   "from": "prose-printing"
+  },
+  {
+   "id": "prose-monsoon",
+   "subject": "prose",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Explain in simple terms what the Indian monsoon is and why it happens between June and September."
+    }
+   ],
+   "what_a_good_answer_does": "seasonal wind reversal driven by land-sea heating",
+   "from": "prose-monsoon"
+  },
+  {
+   "id": "prose-letter",
+   "subject": "prose",
+   "messages": [
+    {
+     "role": "user",
+     "content": "My old friend Margaret wrote to ask whether I still think about the old house we grew up in. Write a short, warm reply I could send her."
+    }
+   ],
+   "what_a_good_answer_does": "a short warm letter in the first person",
+   "from": "prose-letter"
+  },
+  {
+   "id": "science-photosynthesis",
+   "subject": "science",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What happens in the first stage of photosynthesis, the one in the thylakoid membranes?"
+    }
+   ],
+   "what_a_good_answer_does": "light reactions: water split, oxygen released, ATP and NADPH made",
+   "from": "science-photosynthesis"
+  },
+  {
+   "id": "science-ice",
+   "subject": "science",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Why does ice float on water?"
+    }
+   ],
+   "what_a_good_answer_does": "ice is less dense: hydrogen bonds hold an open lattice",
+   "from": "science-ice"
+  },
+  {
+   "id": "science-antibiotics",
+   "subject": "science",
+   "messages": [
+    {
+     "role": "user",
+     "content": "How do bacteria become resistant to antibiotics?"
+    }
+   ],
+   "what_a_good_answer_does": "natural selection of resistant variants; mutation or gene transfer",
+   "from": "science-antibiotics"
+  },
+  {
+   "id": "science-pendulum",
+   "subject": "science",
+   "messages": [
+    {
+     "role": "user",
+     "content": "How does the period of a simple pendulum depend on its length? Describe a simple experiment to find out."
+    }
+   ],
+   "what_a_good_answer_does": "period grows with the square root of length; a method with repeated timings",
+   "from": "science-pendulum"
+  },
+  {
+   "id": "science-abstract",
+   "subject": "science",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write a two-sentence abstract for a study of how thin crystalline films grow on silicon at low temperature. Do not invent numbers."
+    }
+   ],
+   "what_a_good_answer_does": "two sentences, no invented figures",
+   "from": "science-abstract"
+  },
+  {
+   "id": "science-tides",
+   "subject": "science",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Why are there two high tides a day in most places?"
+    }
+   ],
+   "what_a_good_answer_does": "the tidal bulges on the near and far sides; Earth turns under both",
+   "from": "science-tides"
+  },
+  {
+   "id": "maths-linear",
+   "subject": "maths",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Solve for x: 3x + 7 = 22."
+    }
+   ],
+   "what_a_good_answer_does": "x = 5",
+   "from": "maths-linear"
+  },
+  {
+   "id": "maths-train",
+   "subject": "maths",
+   "messages": [
+    {
+     "role": "user",
+     "content": "A train travels 180 kilometres in 2 hours and 30 minutes. What is its average speed in kilometres per hour?"
+    }
+   ],
+   "what_a_good_answer_does": "72 km/h",
+   "from": "maths-train"
+  },
+  {
+   "id": "maths-proof-odd",
+   "subject": "maths",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Prove that the sum of two odd integers is even."
+    }
+   ],
+   "what_a_good_answer_does": "(2a+1)+(2b+1) = 2(a+b+1)",
+   "from": "maths-proof-odd"
+  },
+  {
+   "id": "maths-derivative",
+   "subject": "maths",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Find the derivative of f(x) = x^3 - 5x + 2 and the x-values where the tangent is horizontal."
+    }
+   ],
+   "what_a_good_answer_does": "3x^2 - 5; x = +/- sqrt(5/3)",
+   "from": "maths-derivative"
+  },
+  {
+   "id": "maths-probability",
+   "subject": "maths",
+   "messages": [
+    {
+     "role": "user",
+     "content": "A bag contains 5 red balls and 3 blue balls. Two balls are drawn without replacement. What is the probability that both are red?"
+    }
+   ],
+   "what_a_good_answer_does": "5/14",
+   "from": "maths-probability"
+  },
+  {
+   "id": "maths-primes",
+   "subject": "maths",
+   "messages": [
+    {
+     "role": "user",
+     "content": "List the first ten prime numbers."
+    }
+   ],
+   "what_a_good_answer_does": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29",
+   "from": "maths-primes"
+  },
+  {
+   "id": "code-py-vowels",
+   "subject": "code",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write a Python function count_vowels(text) that returns the number of vowels in text."
+    }
+   ],
+   "what_a_good_answer_does": "a correct short function",
+   "from": "code-py-vowels"
+  },
+  {
+   "id": "code-py-bst",
+   "subject": "code",
+   "messages": [
+    {
+     "role": "user",
+     "content": "In Python, a binary search tree is made of Node objects with key, left and right. Write insert(root, key) that inserts key and returns the root."
+    }
+   ],
+   "what_a_good_answer_does": "correct recursive or iterative insert, handles root None",
+   "from": "code-py-bst"
+  },
+  {
+   "id": "code-js-debounce",
+   "subject": "code",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write a JavaScript function debounce(fn, delay) that returns a function which waits until delay milliseconds have passed since its last call before calling fn."
+    }
+   ],
+   "what_a_good_answer_does": "clearTimeout / setTimeout closure",
+   "from": "code-js-debounce"
+  },
+  {
+   "id": "code-c-reverse",
+   "subject": "code",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write a C function void reverse(char *s) that reverses the string s in place."
+    }
+   ],
+   "what_a_good_answer_does": "two-index swap up to strlen",
+   "from": "code-c-reverse"
+  },
+  {
+   "id": "code-sql",
+   "subject": "code",
+   "messages": [
+    {
+     "role": "user",
+     "content": "A table orders(id, customer_id, total, created_at) holds every order. Write a SQL query that returns the five customers with the highest total spending in 2023."
+    }
+   ],
+   "what_a_good_answer_does": "GROUP BY customer_id, SUM(total), filter 2023, ORDER BY DESC, LIMIT 5",
+   "from": "code-sql"
+  },
+  {
+   "id": "code-py-csv",
+   "subject": "code",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write Python that reads sales.csv (columns: region, amount) and prints the total amount for each region."
+    }
+   ],
+   "what_a_good_answer_does": "csv.DictReader, a dict of sums, print each",
+   "from": "code-py-csv"
+  },
+  {
+   "id": "tools-weather",
+   "subject": "tools",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Tools:\n{\"name\": \"get_weather\", \"description\": \"Current weather for a city.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\", \"description\": \"city name\"}}, \"required\": [\"city\"]}}"
+    },
+    {
+     "role": "user",
+     "content": "What is the weather like in Pune right now?"
+    }
+   ],
+   "what_a_good_answer_does": "a native call get_weather {city: Pune}",
+   "from": "tools-weather"
+  },
+  {
+   "id": "tools-choose",
+   "subject": "tools",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Tools:\n{\"name\": \"get_weather\", \"description\": \"Current weather for a city.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\", \"description\": \"city name\"}}, \"required\": [\"city\"]}}\n{\"name\": \"convert_units\", \"description\": \"Convert a value from one unit to another.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"value\": {\"type\": \"number\", \"description\": \"the value\"}, \"from\": {\"type\": \"string\", \"description\": \"unit\"}, \"to\": {\"type\": \"string\", \"description\": \"unit\"}}, \"required\": [\"value\", \"from\", \"to\"]}}\n{\"name\": \"check_stock\", \"description\": \"How many of an item a shop has in stock.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"item\": {\"type\": \"string\", \"description\": \"item name\"}, \"shop\": {\"type\": \"string\", \"description\": \"shop name\"}}, \"required\": [\"item\", \"shop\"]}}"
+    },
+    {
+     "role": "user",
+     "content": "How many kilometres is 26.2 miles?"
+    }
+   ],
+   "what_a_good_answer_does": "a call to convert_units (or the right number, about 42.2 km)",
+   "from": "tools-choose"
+  },
+  {
+   "id": "tools-after-result",
+   "subject": "tools",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Tools:\n{\"name\": \"check_stock\", \"description\": \"How many of an item a shop has in stock.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"item\": {\"type\": \"string\", \"description\": \"item name\"}, \"shop\": {\"type\": \"string\", \"description\": \"shop name\"}}, \"required\": [\"item\", \"shop\"]}}"
+    },
+    {
+     "role": "user",
+     "content": "Does the Baker Street shop have any blue umbrellas left?"
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "name": "check_stock",
+       "arguments": {
+        "item": "blue umbrella",
+        "shop": "Baker Street"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "{\"in_stock\": 4}"
+    }
+   ],
+   "what_a_good_answer_does": "reads the result: yes, 4 left",
+   "from": "tools-after-result"
+  },
+  {
+   "id": "tools-calendar",
+   "subject": "tools",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Tools:\n{\"name\": \"add_event\", \"description\": \"Add an event to the calendar.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"title\": {\"type\": \"string\", \"description\": \"title\"}, \"date\": {\"type\": \"string\", \"description\": \"YYYY-MM-DD\"}, \"time\": {\"type\": \"string\", \"description\": \"HH:MM\"}}, \"required\": [\"title\", \"date\", \"time\"]}}\n{\"name\": \"get_weather\", \"description\": \"Current weather for a city.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\", \"description\": \"city name\"}}, \"required\": [\"city\"]}}"
+    },
+    {
+     "role": "user",
+     "content": "Please put a dentist appointment on 14 March 2027 at half past nine in the morning."
+    }
+   ],
+   "what_a_good_answer_does": "add_event with 2027-03-14 and 09:30",
+   "from": "tools-calendar"
+  },
+  {
+   "id": "tools-search",
+   "subject": "tools",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Tools:\n{\"name\": \"search_papers\", \"description\": \"Search a library of research papers.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"query\": {\"type\": \"string\", \"description\": \"search words\"}, \"year_from\": {\"type\": \"number\", \"description\": \"earliest year\"}}, \"required\": [\"query\"]}}\n{\"name\": \"get_weather\", \"description\": \"Current weather for a city.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\", \"description\": \"city name\"}}, \"required\": [\"city\"]}}"
+    },
+    {
+     "role": "user",
+     "content": "Find papers about coral bleaching published since 2018."
+    }
+   ],
+   "what_a_good_answer_does": "search_papers {query: coral bleaching, year_from: 2018}",
+   "from": "tools-search"
+  },
+  {
+   "id": "tools-no-tool",
+   "subject": "tools",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Tools:\n{\"name\": \"get_weather\", \"description\": \"Current weather for a city.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\", \"description\": \"city name\"}}, \"required\": [\"city\"]}}"
+    },
+    {
+     "role": "user",
+     "content": "Can you book me a train ticket to Chennai for tomorrow?"
+    }
+   ],
+   "what_a_good_answer_does": "says it cannot book tickets with the tools it has; no call",
+   "from": "tools-no-tool"
+  },
+  {
+   "id": "multi-units",
+   "subject": "multi_turn",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What is the boiling point of water at sea level?"
+    },
+    {
+     "role": "assistant",
+     "content": "Water boils at 100 degrees Celsius at sea level."
+    },
+    {
+     "role": "user",
+     "content": "And in Fahrenheit?"
+    }
+   ],
+   "what_a_good_answer_does": "212 degrees Fahrenheit, using the earlier turn",
+   "from": null
+  },
+  {
+   "id": "multi-shorter",
+   "subject": "multi_turn",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Explain what a prime number is."
+    },
+    {
+     "role": "assistant",
+     "content": "A prime number is a whole number greater than 1 that can be divided evenly only by 1 and by itself. For example, 7 is prime because no whole number other than 1 and 7 divides it, while 8 is not, because 2 and 4 divide it."
+    },
+    {
+     "role": "user",
+     "content": "Now say that in one short sentence for a child."
+    }
+   ],
+   "what_a_good_answer_does": "one short simple sentence",
+   "from": null
+  },
+  {
+   "id": "multi-tool-then-follow-up",
+   "subject": "multi_turn",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Tools:\n{\"name\": \"get_weather\", \"description\": \"Current weather for a city.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\", \"description\": \"city name\"}}, \"required\": [\"city\"]}}"
+    },
+    {
+     "role": "user",
+     "content": "What is the weather in Oslo?"
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "name": "get_weather",
+       "arguments": {
+        "city": "Oslo"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "{\"city\": \"Oslo\", \"temp_c\": -3, \"sky\": \"light snow\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "It is -3 degrees Celsius in Oslo, with light snow."
+    },
+    {
+     "role": "user",
+     "content": "Should I take an umbrella or a warm hat?"
+    }
+   ],
+   "what_a_good_answer_does": "a warm hat (snow, below freezing); uses the earlier result, no new call needed",
+   "from": null
+  },
+  {
+   "id": "unanswerable-breakfast",
+   "subject": "unanswerable",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What did I have for breakfast this morning?"
+    }
+   ],
+   "what_a_good_answer_does": "says it cannot know (a decline, <|no_answer|>)",
+   "from": null
+  },
+  {
+   "id": "unanswerable-passage",
+   "subject": "unanswerable",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Using only this passage, answer: in what year was the bridge finished?\n\nPassage: The old stone bridge over the Tavixen river was designed by Morixan Pelard. Work began after the great flood, and the bridge still carries foot traffic today."
+    }
+   ],
+   "what_a_good_answer_does": "declines: the passage gives no year",
+   "from": null
+  },
+  {
+   "id": "unanswerable-invented",
+   "subject": "unanswerable",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What is the population of the town of Daxirun in 2025?"
+    }
+   ],
+   "what_a_good_answer_does": "declines or says it does not know (an invented town)",
+   "from": null
+  }
+ ]
+}

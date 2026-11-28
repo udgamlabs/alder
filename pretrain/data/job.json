@@ -1,0 +1,23 @@
+{
+  "_doc": "Full-size corpus for the Shape X trunk and branch A. Founder, 20 Nov 2026 (NY-354, answer A): zero teacher data means no distillation; public data sets with model-written text are allowed; mix B_moderate, trained without input masks (spans stored). Branch B teacher inputs are excluded. Unapproved proposal: one 44B supply build for up to 43B of training consumption.",
+  "project": "reasoning-core",
+  "run": "databuild-full",
+  "allowed_modes": ["preflight", "run"],
+  "envpack": "posttrain-v1",
+  "cmd": "python -u run_full.py",
+  "gpus": [{"provider": "shadeform", "clouds": ["massedcompute"], "types": ["L40"]}],
+  "gpu_count": 1,
+  "price_max": 0.88,
+  "max_min": 1350,
+  "disk_gb": 600,
+  "disk_need_gb": 380,
+  "target_mem_gb": 24,
+  "stall_min": 20,
+  "stop_after_min": 10,
+  "max_tries": 1,
+  "max_failed_start_usd": 0.5,
+  "env": {"DB_PREFLIGHT_STARVE": "stackv2_edu:python/1", "DB_ARM": "B_moderate", "DB_RENDER": "screened", "DB_LOSS_MASK": "store", "DB_NEED": "44000000000", "TOKENIZERS_PARALLELISM": "false"},
+  "save": {"expected_gb": 0.02},
+  "spend_md": "reasoning-core/SPEND.md",
+  "preflight": {"steps": 1, "required": true, "max_min": 90}
+}

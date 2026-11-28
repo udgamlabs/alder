@@ -1,0 +1,388 @@
+{
+  "date": "2026-11-21",
+  "inputs_sha256": "7080e0395f4b3824265d70c61a24377d02f4c0bdc99672d2d3baa89ce5d4c7ef",
+  "render": "screened",
+  "tokenizer": "gpt2-ctl16",
+  "sources": {
+    "apps": {
+      "source": "apps",
+      "revision": "21e74ddf8de1a21436da12e3e653065c5213e9d1",
+      "files": 1,
+      "bytes": 107101272,
+      "raw_rows": 5000,
+      "drops": {
+        "eval_or_panel_13gram": 268,
+        "qa_over_4096": 52
+      },
+      "usable_by_lane": {
+        "0": 11971401
+      },
+      "usable_tokens": 11971401,
+      "stage_need": [
+        0,
+        3294117.647058824,
+        3705882.3529411764
+      ],
+      "tokens_before_dedup": 11971401,
+      "measured_draws": [
+        {
+          "remaining_before": 11971401,
+          "target": 3294118,
+          "collected": 3294136
+        }
+      ]
+    },
+    "code_contests": {
+      "source": "code_contests",
+      "revision": "802411c3010cb00d1b05bad57ca77365a3c699d6",
+      "files": 39,
+      "bytes": 7509753086,
+      "raw_rows": 13328,
+      "drops": {
+        "no_python3_or_cpp_solution": 2234,
+        "eval_or_panel_13gram": 600,
+        "qa_over_4096": 886,
+        "text_within": 469
+      },
+      "usable_by_lane": {
+        "0": 50724954
+      },
+      "usable_tokens": 50724954,
+      "stage_need": [
+        0,
+        18823529.411764707,
+        21176470.588235293
+      ],
+      "tokens_before_dedup": 51332801,
+      "measured_draws": [
+        {
+          "remaining_before": 50724954,
+          "target": 18823530,
+          "collected": 18823639
+        }
+      ]
+    },
+    "toucan_qwen3": {
+      "source": "toucan_qwen3",
+      "revision": "0df3cf37f2abefb380370cfb02eabea2a35ae782",
+      "files": 44,
+      "bytes": 6837495729,
+      "raw_rows": 551613,
+      "drops": {
+        "panel_row_groups_skipped": 2,
+        "eval_or_panel_13gram": 378112,
+        "qa_over_4096": 62424,
+        "panel_group_rows": 1536,
+        "reserved_or_special_literal": 20,
+        "empty_user_turn": 5
+      },
+      "usable_by_lane": {
+        "0": 97227160,
+        "1": 92731313
+      },
+      "usable_tokens": 189958473,
+      "stage_need": [
+        0,
+        0,
+        136857600
+      ],
+      "tokens_before_dedup": 189958473
+    },
+    "opencodereasoning": {
+      "source": "opencodereasoning",
+      "revision": "20a1ca19c0d050fe9057fc08339d6b370ec1c67a",
+      "files": 30,
+      "bytes": 8325018575,
+      "raw_rows": 567850,
+      "drops": {
+        "eval_or_panel_13gram": 6256,
+        "qa_over_4096": 3238,
+        "reader_prefilter": 38191,
+        "text_within": 74663
+      },
+      "usable_by_lane": {
+        "0": 101897078,
+        "1": 70097114,
+        "2": 90499748,
+        "3": 95671369,
+        "4": 86073634,
+        "5": 88654523
+      },
+      "usable_tokens": 532893466,
+      "stage_need": [
+        0,
+        129946352.94117647,
+        402797647.05882347
+      ],
+      "tokens_before_dedup": 596247647,
+      "measured_draws": [
+        {
+          "remaining_before": 532893466,
+          "target": 129946353,
+          "collected": 129946765
+        }
+      ]
+    },
+    "cosmopedia": {
+      "source": "cosmopedia",
+      "revision": "0ae6ec63f91742bd2d1eaef4f02232c55d719385",
+      "files": 18,
+      "bytes": 4200701443,
+      "raw_rows": 1349670,
+      "drops": {
+        "short_document": 1891,
+        "eval_or_panel_13gram": 3017,
+        "reserved_literal": 3
+      },
+      "usable_by_lane": {
+        "0": 1236187318
+      },
+      "usable_by_unit": [
+        {
+          "file": "data/stanford/train-00005-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 254827783.0,
+          "reader_rows": 78463,
+          "drops": {
+            "short_document": 114,
+            "eval_or_panel_13gram": 177
+          },
+          "usable_tokens": 73380141
+        },
+        {
+          "file": "data/openstax/train-00000-of-00002.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 173501101.0,
+          "reader_rows": 63166,
+          "drops": {
+            "eval_or_panel_13gram": 162
+          },
+          "usable_tokens": 49425652
+        },
+        {
+          "file": "data/stanford/train-00001-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 253904186.0,
+          "reader_rows": 78464,
+          "drops": {
+            "short_document": 148,
+            "eval_or_panel_13gram": 165
+          },
+          "usable_tokens": 73095019
+        },
+        {
+          "file": "data/wikihow/train-00000-of-00002.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 250990566.0,
+          "reader_rows": 89596,
+          "drops": {
+            "eval_or_panel_13gram": 148
+          },
+          "usable_tokens": 82945223
+        },
+        {
+          "file": "data/stanford/train-00012-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 253837055.0,
+          "reader_rows": 78463,
+          "drops": {
+            "eval_or_panel_13gram": 151,
+            "short_document": 103
+          },
+          "usable_tokens": 73066456
+        },
+        {
+          "file": "data/stanford/train-00009-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 254162145.0,
+          "reader_rows": 78463,
+          "drops": {
+            "eval_or_panel_13gram": 181,
+            "short_document": 124
+          },
+          "usable_tokens": 73161814
+        },
+        {
+          "file": "data/stanford/train-00008-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 254002080.0,
+          "reader_rows": 78463,
+          "drops": {
+            "short_document": 90,
+            "eval_or_panel_13gram": 173
+          },
+          "usable_tokens": 73041126
+        },
+        {
+          "file": "data/openstax/train-00001-of-00002.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 173491421.0,
+          "reader_rows": 63166,
+          "drops": {
+            "eval_or_panel_13gram": 137
+          },
+          "usable_tokens": 49517965
+        },
+        {
+          "file": "data/stanford/train-00010-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 253718046.0,
+          "reader_rows": 78463,
+          "drops": {
+            "eval_or_panel_13gram": 189,
+            "short_document": 120,
+            "reserved_literal": 1
+          },
+          "usable_tokens": 73039164
+        },
+        {
+          "file": "data/stanford/train-00000-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 253620171.0,
+          "reader_rows": 78464,
+          "drops": {
+            "eval_or_panel_13gram": 160,
+            "short_document": 141,
+            "reserved_literal": 1
+          },
+          "usable_tokens": 72999069
+        },
+        {
+          "file": "data/stanford/train-00011-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 253795242.0,
+          "reader_rows": 78463,
+          "drops": {
+            "short_document": 127,
+            "eval_or_panel_13gram": 179
+          },
+          "usable_tokens": 73015759
+        },
+        {
+          "file": "data/stanford/train-00007-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 253981520.0,
+          "reader_rows": 78463,
+          "drops": {
+            "short_document": 110,
+            "eval_or_panel_13gram": 190
+          },
+          "usable_tokens": 73154006
+        },
+        {
+          "file": "data/stanford/train-00006-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 254296281.0,
+          "reader_rows": 78463,
+          "drops": {
+            "short_document": 130,
+            "eval_or_panel_13gram": 182
+          },
+          "usable_tokens": 73137721
+        },
+        {
+          "file": "data/stanford/train-00002-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 253591785.0,
+          "reader_rows": 78464,
+          "drops": {
+            "eval_or_panel_13gram": 139,
+            "short_document": 145,
+            "reserved_literal": 1
+          },
+          "usable_tokens": 73083154
+        },
+        {
+          "file": "data/stanford/train-00004-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 254285272.0,
+          "reader_rows": 78464,
+          "drops": {
+            "short_document": 155,
+            "eval_or_panel_13gram": 182
+          },
+          "usable_tokens": 73176032
+        },
+        {
+          "file": "data/stanford/train-00003-of-00013.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 254262994.0,
+          "reader_rows": 78464,
+          "drops": {
+            "short_document": 116,
+            "eval_or_panel_13gram": 172
+          },
+          "usable_tokens": 73108155
+        },
+        {
+          "file": "data/wikihow/train-00001-of-00002.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 251294034.0,
+          "reader_rows": 89595,
+          "drops": {
+            "eval_or_panel_13gram": 175
+          },
+          "usable_tokens": 83066625
+        },
+        {
+          "file": "data/khanacademy/train-00000-of-00001.parquet",
+          "k": 0,
+          "K": 1,
+          "unit_bytes": 49139761.0,
+          "reader_rows": 24123,
+          "drops": {
+            "short_document": 268,
+            "eval_or_panel_13gram": 155
+          },
+          "usable_tokens": 20774237
+        }
+      ],
+      "usable_tokens": 1236187318,
+      "tokens_before_dedup": 1236187318,
+      "stage_need": [
+        594000000.0,
+        456192000.0,
+        171072000.0
+      ],
+      "measured_draws": [
+        {
+          "remaining_before": 1236187318,
+          "target": 594000000,
+          "collected": 594000449
+        },
+        {
+          "remaining_before": 642186869,
+          "target": 456192000,
+          "collected": 456192721
+        }
+      ]
+    }
+  },
+  "opencodereasoning_licence_audit": {
+    "null_rows": 0,
+    "empty_rows": 0,
+    "dash_rows": 38191,
+    "codeforces_rows_removed": 38191,
+    "files_with_exclusions": 3,
+    "files_fully_excluded": 0,
+    "lane_1_prefix_raw_rows": 512,
+    "lane_1_prefix_rows_after_licence": 0
+  }
+}

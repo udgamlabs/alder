@@ -1,0 +1,59 @@
+{
+  "_doc": "dpo1 (27 Nov 2026): Alder Step 7 Preference Tuning (DPO + NLL anchor) and Udgam Labs identity alignment from rl1 final checkpoint on 1x H100 80 GB. Dataset: 100% Apache-2.0 (328 Udgam Labs identity pairs + 130 calibration/honesty pairs + 1,692 human-ranked oasst2 pairs = 2,150 train / 122 val, zero closed-model output). Includes pre & post 30-prompt unseen Udgam Labs Identity Gate. PREPARED, NOT APPROVED, NOT LAUNCHED: needs rl1 save, mirror.py, preflight, and founder's typed go dpo1. Ceiling: run 3.30 x (60 + 10) / 60 = $3.85; preflight 3.30 x (30 + 10) / 60 = $2.20 (expected real cost ~$1.20-$1.60 total).",
+  "project": "reasoning-core",
+  "run": "dpo1",
+  "envpack": "posttrain-v2",
+  "cmd": "python run_dpo.py",
+  "shadeform_os": "ubuntu22.04_cuda13.0_shade_os",
+  "gpus": [
+    {
+      "provider": "shadeform",
+      "clouds": [
+        "massedcompute",
+        "scaleway",
+        "latitude"
+      ],
+      "types": [
+        "H100"
+      ]
+    }
+  ],
+  "gpu_count": 1,
+  "price_max": 3.3,
+  "max_min": 60,
+  "health_min": 8,
+  "disk_gb": 80,
+  "disk_need_gb": 40,
+  "target_mem_gb": 80,
+  "stall_min": 20,
+  "stop_after_min": 5,
+  "log_upload_every_s": 60,
+  "max_tries": 1,
+  "max_failed_start_usd": 0.5,
+  "env": {
+    "PYTORCH_ALLOC_CONF": "expandable_segments:True",
+    "DPO_START_RUN": "rl1",
+    "DPO_EPOCHS": "2",
+    "DPO_BATCH_SIZE": "32",
+    "DPO_LR": "2e-6",
+    "DPO_BETA": "0.1",
+    "DPO_NLL_COEF": "0.25",
+    "DPO_MAX_TOKENS": "1536",
+    "DPO_EVAL_EVERY": "25",
+    "DPO_GUARD_KL": "0.50",
+    "DPO_SEED": "20261127",
+    "DPO_PT_STORAGE": "r2-dual",
+    "DPO_PICKUP_STREAMS": "16",
+    "DPO_FA3_REVISION": "e29f138fc363b396e5d2706c8a5f6fa7d36f41e0",
+    "DPO_FA3_VARIANT": "torch-stable-abi210-cu128-x86_64-linux"
+  },
+  "save": {
+    "expected_gb": 0.1
+  },
+  "spend_md": "reasoning-core/SPEND.md",
+  "preflight": {
+    "steps": 2,
+    "max_min": 30,
+    "required": true
+  }
+}

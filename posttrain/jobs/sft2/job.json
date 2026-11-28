@@ -1,0 +1,55 @@
+{
+  "_doc": "sft2 (27 Nov 2026): Alder 32K Long-Context Instruction & Reasoning SFT from lc3_64k checkpoint on 8x H100. Combines sftdata1/a3 (143.8M 2K chat/tools/code/math) + sftdata2/a1 (130M uncut 2K-28K DeepSeek-R1/Qwen3 reasoning + 4K-31K long-doc retrieval & <|no_answer|> decline twins) = ~275M tokens, 1 epoch, seq=32768, doc_mask=True (0 packing leak), peak=0.12x base LR (controls forgetting).",
+  "project": "reasoning-core",
+  "run": "sft2",
+  "envpack": "posttrain-v2",
+  "cmd": "python run_sft2.py",
+  "shadeform_os": "ubuntu24.04_cuda13.0_shade_os",
+  "gpus": [
+    {
+      "provider": "shadeform",
+      "clouds": [
+        "excesssupply"
+      ],
+      "types": [
+        "H100_X8_2",
+        "H200x8",
+        "H200_x8"
+      ]
+    }
+  ],
+  "gpu_count": 8,
+  "price_max": 34.9,
+  "max_min": 64,
+  "health_min": 10,
+  "disk_gb": 200,
+  "disk_need_gb": 60,
+  "target_mem_gb": 80,
+  "stall_min": 30,
+  "stop_after_min": 5,
+  "log_upload_every_s": 60,
+  "max_tries": 2,
+  "max_failed_start_usd": 1.0,
+  "env": {
+    "PYTORCH_ALLOC_CONF": "expandable_segments:True",
+    "SFT2_WEIGHTS_PREFIX": "launchkit/runs/lc1/save/a3/ckpt/lc2_32k",
+    "SFT2_DATA_PREFIXES": "[\"launchkit/runs/sftdata1/save/a3/out\", \"launchkit/runs/sftdata2/save/a1/out\"]",
+    "SFT2_VAL_LONG_KEY": "launchkit/runs/lcdata1/save/a2/out/val_long/val_long.parquet",
+    "SFT2_SEQ": "32768",
+    "SFT2_DEVICE_BATCH": "1",
+    "SFT2_BATCH_TOKENS": "524288",
+    "SFT2_PEAK": "0.12",
+    "SFT2_EPOCHS": "1",
+    "SFT2_SEED": "20261127",
+    "SFT2_PICKUP_STREAMS": "16"
+  },
+  "save": {
+    "expected_gb": 7
+  },
+  "spend_md": "reasoning-core/SPEND.md",
+  "preflight": {
+    "steps": 2,
+    "max_min": 30,
+    "required": true
+  }
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pt
+*.safetensors
+*.gguf
+work/
+out/
+.venv/
