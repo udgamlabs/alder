@@ -1,10 +1,12 @@
-# Alder-1.6B (Udgam Labs)
+# Alder-1.6B
 
-**Alder-1.6B** is a 1.59B-parameter open language model trained **from scratch in the open** by [Udgam Labs](https://udgamlabs.com) (founded by [Jitesh K Prasad](https://jiteshkprasad.com)) for **$702.96 in direct training & final evaluation** — and **$980.28 all-in** across all 173 GPU runs including every initial experiment, 4-way data recipe comparison, corpus prep, mid-run probe, rival check, and failed rehearsal.
+A 1.59B-parameter open language model with a 32K context and tool calling.
 
-Everything for Alder — weights, all 41 intermediate checkpoints, GGUF & MLX quantisations, data-build pipelines, training/post-training/eval/export code, and full reports — is published openly under **Apache-2.0**.
+[Model page](https://udgamlabs.com/models/alder) · [Hugging Face](https://huggingface.co/udgamlabs/alder-1.6b) · [Try it](https://udgamlabs.com/models/alder#try)
 
-👉 **Want to reproduce Alder end-to-end (or resume from any stage)?** See **[`REPRODUCE.md`](REPRODUCE.md)**.
+Alder was trained **from scratch in the open** by [Udgam Labs](https://udgamlabs.com) (founded by [Jitesh K Prasad](https://jiteshkprasad.com)). Everything for Alder — weights, all 41 intermediate checkpoints, GGUF & MLX quantisations, data-build pipelines, training/post-training/eval/export code, and full reports — is published openly under **Apache-2.0**.
+
+**Want to reproduce Alder end-to-end (or resume from any stage)?** See **[`REPRODUCE.md`](REPRODUCE.md)**.
 
 ## Release Links
 - **Model Page & In-Browser WebAssembly Runner:** https://udgamlabs.com/models/alder
@@ -113,6 +115,15 @@ standard `tools` field is planned.
 - **R&D, Data Prep, Experiments & Rehearsals (`139` runs): `$277.32`** — 3 full-scale pre-train rehearsals `$97.59` + 46 architecture/lever/speed experiments `$59.58` + 4-way data recipe screening `$48.79` + 6 mid-run LR/cooldown probes `$25.01` + 26 corpus/tokenizer builds `$21.90` + 15 rival/base evals `$17.66` + 34 pool/envpack/smoke checks `$6.79`.
 - **All-In Project Grand Total (`173` runs): `$980.28`** (`$19.72` under `$1,000` all-in). See [`reports/SPEND.md`](reports/SPEND.md) for every single run.
 
+## Where it falls short
+
+From the [Alder model page](https://udgamlabs.com/models/alder):
+
+- Not competitive in absolute capability with frontier trillion-token 1.5B–1.7B models (SmolLM2-1.7B, Qwen2.5-1.5B, Qwen3-1.7B train on 433×–1,417× more tokens).
+- Pure-text arithmetic without a calculator tool is weak (GSM8K 3.3%); pair Alder with tools or passages where it reaches 73%–95.7%.
+- Under greedy decoding (temperature 0), long open-ended explanations can occasionally repeat paragraphs; light sampling (temperature 0.6, repeat penalty 1.08) prevents this.
+- No dedicated safety round (1 of 30 unseen identity prompts followed a direct prompt-injection override); add moderation before user-facing deployment. English only.
+
 ## License & Citation
 Apache-2.0.
 ```bibtex
@@ -123,3 +134,13 @@ Apache-2.0.
   url={https://github.com/udgamlabs/alder}
 }
 ```
+
+---
+
+## About Udgam Labs
+
+Udgam Labs is an independent AI research lab. We work from first principles: before we build, we understand why things work, whether we are training a model, fine-tuning one or applying AI to a new problem. Today we build free, open and useful AI models, and we publish them with honest numbers and a plain account of where each one falls short. Udgam (उद्गम) is Sanskrit for origin.
+
+[udgamlabs.com](https://udgamlabs.com)
+
+Udgam Labs · AI research from first principles
