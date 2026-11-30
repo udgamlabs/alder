@@ -1,6 +1,7 @@
 # Alder 1.59B: 32K Native / 64K Stretchable Long-Context Mid-Training & SFT Plan
 
 **Status:** DESIGN & `$0` CORE CODE READY — **NOT APPROVED, NOT LAUNCHED.**
+**Outcome (added 28 Nov 2026):** `lc1` ran 8K → 32K → 64K on 27 Nov. The 32K checkpoint (`lc2_32k`) was selected; the 64K stage (`lc3_64k`) forgot `+0.0454` bpb on the 2K panel and was not used. Released Alder has `32,768` native context; retrieval holds to about 32K, not yet at 64K. The 64K goal below was not met.
 **Owner:** `$1,000` model (Alder) thread · **Date:** 2026-11-26
 **Goal (founder, 26 Nov 2026 23:40 IST):** Make Alder **very good at 32K context** and **stretchable up to 64K**, followed by **long-context SFT (`sft2`)**, before RL (`rl1`) and preference polish.
 

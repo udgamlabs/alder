@@ -54,6 +54,57 @@ tok = AutoTokenizer.from_pretrained(model_id)
 model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16, device_map="auto")
 ```
 
+## Tool calling
+
+Alder reads its tools from the **system message**, not from an API's `tools` field. The shipped chat template does
+not render `tools` yet, so a standard OpenAI-style `tools` request reaches the model without any tools, and the model
+may then answer from its own guesses. Use the format it was trained on:
+
+1. **Offer tools in the system message:** the line `Tools:`, then one JSON object per line, each
+   `{"name", "description", "parameters"}` (the inner `function` object of an OpenAI tool, with `parameters` as JSON Schema).
+2. **Read calls from the reply:** each call is `<|tool_call|>{"name": "...", "arguments": {...}}</tool_call>`.
+   Keep special tokens when decoding (`skip_special_tokens=False` in transformers), or the markers are stripped.
+3. **Send results back** as a `tool` message whose content is the result; the template wraps it in
+   `<|tool_response|>…</tool_response>`. Pass the assistant's reply back unchanged as its `content`.
+
+When no tool fits, Alder says so in plain text instead of calling one.
+
+```python
+# Any OpenAI-compatible server: llama-server -hf udgamlabs/alder-1.6b-GGUF:Q8_0 --port 8089
+import json, re, urllib.request
+
+URL = "http://127.0.0.1:8089/v1/chat/completions"
+TOOLS = [{"name": "get_weather", "description": "Current weather for a city",
+          "parameters": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}]
+
+def system_with_tools(tools, text=""):
+    lines = "\n".join(json.dumps(t, ensure_ascii=False) for t in tools)
+    return (text + "\n\n" if text else "") + "Tools:\n" + lines
+
+def chat(messages):
+    body = json.dumps({"messages": messages, "temperature": 0.6, "max_tokens": 256}).encode()
+    req = urllib.request.Request(URL, body, {"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(req))["choices"][0]["message"]["content"]
+
+def tool_calls(text):
+    return [json.loads(m) for m in re.findall(r"<\|tool_call\|>(.*?)</tool_call>", text, re.S)]
+
+messages = [{"role": "system", "content": system_with_tools(TOOLS)},
+            {"role": "user", "content": "What's the weather in Pune right now?"}]
+reply = chat(messages)
+calls = tool_calls(reply)            # [{'name': 'get_weather', 'arguments': {'city': 'Pune'}}]
+if calls:
+    result = {"city": "Pune", "temp_c": 24, "sky": "clear"}     # run the tool yourself
+    messages += [{"role": "assistant", "content": reply}, {"role": "tool", "content": json.dumps(result)}]
+    print(chat(messages))            # "The current weather in Pune is clear with a temperature of 24°C."
+else:
+    print(reply)                     # no tool fits: a plain-text answer or decline
+```
+
+Tested 28 Nov 2026 on llama-server with the released Q8_0: the weather call was clean 3 of 3 and used the result
+correctly; a currency request with only this weather tool was declined 3 of 3. A chat template that renders the
+standard `tools` field is planned.
+
 ## Benchmarks & Full All-In Cost ($980.28 Across All 173 Runs)
 - **Public MC (`Base → Final`, 32,169 test items, 5/6 UP):** `ARC-Easy` `65.15%` (`norm 58.16→60.40%`), `ARC-Challenge` `norm 33.28→35.58%`, `HellaSwag` `norm 51.46→51.53%`, `WinoGrande` `56.75→56.99%`, `MMLU 5-shot` `24.34→26.38%`, `BoolQ` `62.63→59.02%`. Tool-free `GSM8K` `3.34%` (`n=1,319`).
 - **904-Item Verifiable RL Held-Out (`sft2 → rl1 → Final`):** mean reward `+0.085 → +0.389 → +0.389`, honest decline accuracy `30.2% → 48.1% → 59.1%`, exact JSON tool calling `95.7%` (`0%` malformed), passage QA `86.0%`, passage decline `93.0%`.

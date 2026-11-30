@@ -47,6 +47,8 @@ tok = AutoTokenizer.from_pretrained(repo, subfolder=sub)
 model = AutoModelForCausalLM.from_pretrained(repo, subfolder=sub, dtype=torch.bfloat16, device_map="auto")
 ```
 
+The `config.json` at the repository root is the released Alder-1.6B config, kept there so Hugging Face counts downloads of this repo; each checkpoint loads with the `config.json` in its own subfolder, as above.
+
 ---
 
 ## Repository Layout (41 Checkpoints Total)
@@ -57,7 +59,7 @@ model = AutoModelForCausalLM.from_pretrained(repo, subfolder=sub, dtype=torch.bf
 | `posttrain/sft1_step_000056` | Step 3 · SFT 1 (mid) | 2K SFT proof-of-concept midpoint |
 | `posttrain/sft1_step_000111` | Step 3 · SFT 1 (final) | 10/11 format checks passed; exposed packing-leak & forgetting bugs |
 | `posttrain/lc2_32k_step_000340` | Step 4 · Long-Context 32K | Selected base for SFT 2 (`+0.0008` bpb 2K forgetting, 100% NIAH through 24K) |
-| `posttrain/lc3_64k_step_000160` | Step 4 · Long-Context 64K | 64K stretch checkpoint (`RoPE base = 5,000,000`) |
+| `posttrain/lc3_64k_step_000160` | Step 4 · Long-Context 64K | Trained on 64K sequences (`RoPE base = 5,000,000`); not selected: `+0.0454` bpb 2K forgetting, and retrieval holds to about 32K, not yet at 64K |
 | `posttrain/sft2_step_000518` | Step 5 · 32K SFT | 272M tokens, zero-leak packing (`0/24` leaks), `-42.4%` val loss, `90%` 32K NIAH |
 | `posttrain/rl1_step_000400` | Step 6 · Verifiable RL (GRPO) | 400 GRPO steps, mean reward `4.6×` (`+0.085 -> +0.389`), zero SFT forgetting |
 | `posttrain/dpo1_step_000132` | Step 7a · Pure DPO (failed) | Included for transparency: pure DPO saturated margins with `0%` Udgam Labs identity |

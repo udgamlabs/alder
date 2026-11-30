@@ -1,5 +1,5 @@
 {
-  "_doc": "sft2 (27 Nov 2026): Alder 32K Long-Context Instruction & Reasoning SFT from lc3_64k checkpoint on 8x H100. Combines sftdata1/a3 (143.8M 2K chat/tools/code/math) + sftdata2/a1 (130M uncut 2K-28K DeepSeek-R1/Qwen3 reasoning + 4K-31K long-doc retrieval & <|no_answer|> decline twins) = ~275M tokens, 1 epoch, seq=32768, doc_mask=True (0 packing leak), peak=0.12x base LR (controls forgetting).",
+  "_doc": "sft2 (27 Nov 2026): Alder 32K Long-Context Instruction & Reasoning SFT from lc2_32k checkpoint on 8x H100. Combines sftdata1/a3 (143.8M 2K chat/tools/code/math) + sftdata2/a1 (130M uncut 2K-28K DeepSeek-R1/Qwen3 reasoning + 4K-31K long-doc retrieval & <|no_answer|> decline twins) = ~275M tokens, 1 epoch, seq=32768, doc_mask=True (0 packing leak), peak=0.12x base LR (controls forgetting).",
   "project": "reasoning-core",
   "run": "sft2",
   "envpack": "posttrain-v2",
